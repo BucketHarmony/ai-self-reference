@@ -1,0 +1,69 @@
+# default.yaml - Default configuration for DMN system
+
+# API Configuration
+api:
+  model: "claude-opus-4-5-20251101"
+  max_tokens: 4096
+  timeout: 30  # seconds
+  max_retries: 3
+  retry_delay: 1  # seconds (exponential backoff)
+  temperature: 1.0
+
+# Database Configuration
+database:
+  path: "data/memories.db"
+  backup_enabled: true
+  backup_interval: "daily"  # daily, weekly, monthly
+
+# Loop Configuration
+loops:
+  meso:
+    enabled: true
+    schedule: "0 * * * *"  # Cron: every hour at minute 0
+    interval_seconds: 3600  # 1 hour
+  macro:
+    enabled: true
+    schedule: "0 0 * * *"  # Cron: daily at midnight
+    interval_seconds: 86400  # 24 hours
+
+# Memory Configuration
+memory:
+  working:
+    retention_hours: 1  # Keep until next meso-loop
+  short_term:
+    retention_days: 7  # Keep for 1 week
+  long_term:
+    retention_days: 365  # Keep for 1 year (or indefinitely)
+  compression:
+    enabled: true
+    batch_size: 50  # Compress N memories at a time
+
+# Context Configuration
+context:
+  max_tokens: 50000  # Max context size for API calls
+  max_working_memories: 20  # Recent conversation turns
+  max_short_term_memories: 10  # Session-specific
+  max_long_term_memories: 5  # Background knowledge
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  directory: "data/logs"
+  rotation: "daily"  # daily, weekly, size-based
+  max_file_size_mb: 10
+  retention_days: 30
+  format: "json"  # json or text
+
+# Prompts Configuration
+prompts:
+  directory: "config/prompts"
+  master_prompt: "master_prompt.md"
+  origin_message: "origin_message.md"
+  meso_loop: "meso_loop_prompt.md"
+  macro_loop: "macro_loop_prompt.md"
+
+# CLI Configuration
+cli:
+  colors: true
+  rich_formatting: true
+  confirm_destructive: true  # Ask before delete operations
